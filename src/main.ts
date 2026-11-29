@@ -3,6 +3,7 @@ import { AppModule, ObserveInstrument } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { ConfigService } from '@nestjs/config';
+import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -27,6 +28,22 @@ async function bootstrap() {
   SwaggerModule.setup('api', app, documentFactory);
 
   const configService = app.get(ConfigService);
+  app.connectMicroservice<MicroserviceOptions>(
+    {
+      transport: Transport.MQTT,
+      options: {
+        url: configService.getOrThrow<string>('MQTT_URL'),
+        clientId: configService.getOrThrow<string>('MQTT_CLIENT_ID'),
+        reconnectPeriod: 1000,
+        connectTimeout: 30_000,
+      },
+    },
+    {
+      inheritAppConfig: true,
+    }
+  )
+
+  await app.startAllMicroservices();
   
   await app.listen(configService.getOrThrow<number>('PORT'));
 }

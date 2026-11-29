@@ -10,6 +10,7 @@ import { ProfilesModule } from './profiles/profiles.module.js';
 import { PostsModule } from './posts/posts.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { MicroserviceClientModule } from './microservice-client/microservice-client.module.js';
+import { MqttModule } from './mqtt/mqtt.module.js';
 import Joi from 'joi';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -32,6 +33,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
           scheme: ['postgresql', 'postgres'],
         }).required(),
         JWT_SECRET: Joi.string().min(32).required(),
+        MQTT_URL: Joi.string()
+          .uri({
+            scheme: ['mqtt', 'mqtts', 'tcp'],
+          })
+          .required(),
+        MQTT_CLIENT_ID: Joi.string().min(1).required(),
       }),
       validationOptions: {
           abortEarly: false,
@@ -43,6 +50,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PostsModule,
     AuthModule,
     MicroserviceClientModule,
+    MqttModule,
   ],
   controllers: [AppController],
   providers: [AppService],
