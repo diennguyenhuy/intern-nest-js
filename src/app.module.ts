@@ -11,6 +11,7 @@ import { PostsModule } from './posts/posts.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { MicroserviceClientModule } from './microservice-client/microservice-client.module.js';
 import { MqttModule } from './mqtt/mqtt.module.js';
+import { WebsocketModule } from './websocket/websocket.module.js';
 import Joi from 'joi';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -51,6 +52,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     MicroserviceClientModule,
     MqttModule,
+    WebsocketModule,
   ],
   controllers: [AppController],
   providers: [AppService],

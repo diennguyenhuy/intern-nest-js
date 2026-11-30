@@ -1,16 +1,21 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { LedCommandDTO } from './mqtt.dto.js';
 import { ClientProxy } from '@nestjs/microservices';
+import { TelemetryGateway } from '../websocket/telemetry.gateway.js';
 
 @Injectable()
 export class MqttService {
     private readonly logger = new Logger(MqttService.name);
 
-    constructor(@Inject('MQTT_PUBLISHER') private readonly mqttClient: ClientProxy) {}
+    constructor(
+        @Inject('MQTT_PUBLISHER') private readonly mqttClient: ClientProxy,
+        private readonly telemetryGateway: TelemetryGateway,
+    ) {}
 
     handleTelemetry(payload: unknown): void {
         this.logger.log('Received sensor telemetry:');
         this.logger.debug(JSON.stringify(payload, null, 2));
+        this.telemetryGateway.broadcastTelemetry(payload);
     }
 
     async publishLedCommand(gardenId: string, command: LedCommandDTO): Promise<void> {

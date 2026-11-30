@@ -3,6 +3,7 @@ import { MqttService } from './mqtt.service.js';
 import { MqttController } from './mqtt.controller.js';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { ConfigService } from '@nestjs/config';
+import { WebsocketModule } from '../websocket/websocket.module.js';
 
 @Module({
   providers: [MqttService],
@@ -22,7 +23,8 @@ import { ConfigService } from '@nestjs/config';
           }
         })
       }
-    ])
+    ]),
+    WebsocketModule,
   ]
 })
 export class MqttModule {}
